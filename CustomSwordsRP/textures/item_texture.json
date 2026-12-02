@@ -1,0 +1,69 @@
+{
+  "resource_pack_name": "custom_swords",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ember_blade": {
+      "textures": "textures/items/custom_swords/swords/ember_blade"
+    },
+    "inferno_sword": {
+      "textures": "textures/items/custom_swords/swords/inferno_sword"
+    },
+    "thunder_sword": {
+      "textures": "textures/items/custom_swords/swords/thunder_sword"
+    },
+    "frost_sword": {
+      "textures": "textures/items/custom_swords/swords/frost_sword"
+    },
+    "wind_sword": {
+      "textures": "textures/items/custom_swords/swords/wind_sword"
+    },
+    "earth_sword": {
+      "textures": "textures/items/custom_swords/swords/earth_sword"
+    },
+    "tidal_sword": {
+      "textures": "textures/items/custom_swords/swords/tidal_sword"
+    },
+    "nature_sword": {
+      "textures": "textures/items/custom_swords/swords/nature_sword"
+    },
+    "shadow_sword": {
+      "textures": "textures/items/custom_swords/swords/shadow_sword"
+    },
+    "crystal_sword": {
+      "textures": "textures/items/custom_swords/swords/crystal_sword"
+    },
+    "void_sword": {
+      "textures": "textures/items/custom_swords/swords/void_sword"
+    },
+    "solar_sword": {
+      "textures": "textures/items/custom_swords/swords/solar_sword"
+    },
+    "gravity_sword": {
+      "textures": "textures/items/custom_swords/swords/gravity_sword"
+    },
+    "poison_sword": {
+      "textures": "textures/items/custom_swords/swords/poison_sword"
+    },
+    "time_sword": {
+      "textures": "textures/items/custom_swords/swords/time_sword"
+    },
+    "storm_sword": {
+      "textures": "textures/items/custom_swords/swords/storm_sword"
+    },
+    "soul_sword": {
+      "textures": "textures/items/custom_swords/swords/soul_sword"
+    },
+    "blood_sword": {
+      "textures": "textures/items/custom_swords/swords/blood_sword"
+    },
+    "echo_sword": {
+      "textures": "textures/items/custom_swords/swords/echo_sword"
+    },
+    "dragon_sword": {
+      "textures": "textures/items/custom_swords/swords/dragon_sword"
+    },
+    "custom_swords_guide_book": {
+      "textures": "textures/items/custom_swords/guide_book"
+    }
+  }
+}
