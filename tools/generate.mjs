@@ -105,7 +105,7 @@ for (const sword of shipped) {
 }
 rp.push('## custom_swords:guide_book - the in-game guide', 'item.custom_swords:guide_book=§6Custom Swords Guide§r', 'item.custom_swords:guide_book.name=§6Custom Swords Guide§r');
 for (const extra of EXTRA_ITEMS) {
-    rp.push('', `## ${extra.id} - material`, `item.${extra.id}=${extra.displayName}`, `item.${extra.id}.name=${extra.displayName}`);
+    rp.push("", `## ${extra.id} - ${extra.kind}`, `item.${extra.id}=${extra.displayName}`, `item.${extra.id}.name=${extra.displayName}`);
 }
 write(join(RP, 'texts', 'en_US.lang'), rp.join('\n') + '\n');
 write(join(BP, 'texts', 'en_US.lang'), header('Behaviour and scripting.').slice(0, 4).join('\n') + '\n');

@@ -161,6 +161,7 @@ export class InputRouter {
             if (held?.sword.id !== sword.id) return;
             if (this.selector.current(player, sword.id) !== binding) return;
             if (this.executor.remainingCooldown(player, sword, binding) > 0) return;
+            if (this.executor.services.progression?.setting(player, 'chime') === false) return;
             this.feedback.abilityReady(player, binding.label ?? this.executor.abilityName(binding));
             fx.ready(player, getProfile(binding.visual ?? ''));
         }, ticks);

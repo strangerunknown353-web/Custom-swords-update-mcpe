@@ -77,8 +77,44 @@
     "redstone_sword": {
       "textures": "textures/items/custom_swords/swords/redstone_sword"
     },
+    "mirror_sword": {
+      "textures": "textures/items/custom_swords/swords/mirror_sword"
+    },
+    "starfall_sword": {
+      "textures": "textures/items/custom_swords/swords/starfall_sword"
+    },
+    "rune_sword": {
+      "textures": "textures/items/custom_swords/swords/rune_sword"
+    },
+    "phoenix_sword": {
+      "textures": "textures/items/custom_swords/swords/phoenix_sword"
+    },
+    "chaos_sword": {
+      "textures": "textures/items/custom_swords/swords/chaos_sword"
+    },
     "custom_swords_guide_book": {
       "textures": "textures/items/custom_swords/guide_book"
+    },
+    "cs_elemental_essence": {
+      "textures": "textures/items/custom_swords/materials/cs_elemental_essence"
+    },
+    "cs_ancient_core": {
+      "textures": "textures/items/custom_swords/materials/cs_ancient_core"
+    },
+    "cs_mythic_shard": {
+      "textures": "textures/items/custom_swords/materials/cs_mythic_shard"
+    },
+    "cs_resonance_crystal": {
+      "textures": "textures/items/custom_swords/materials/cs_resonance_crystal"
+    },
+    "cs_mastery_tome": {
+      "textures": "textures/items/custom_swords/materials/cs_mastery_tome"
+    },
+    "cs_sword_crate": {
+      "textures": "textures/items/custom_swords/materials/cs_sword_crate"
+    },
+    "cs_whetstone": {
+      "textures": "textures/items/custom_swords/materials/cs_whetstone"
     }
   }
 }

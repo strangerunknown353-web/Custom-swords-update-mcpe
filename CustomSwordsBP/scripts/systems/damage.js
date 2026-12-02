@@ -140,6 +140,10 @@ export class DamageService {
      * @returns {DamageResult} `ok` means the request would be applied.
      */
     validate(ctx, target, amount, options = {}) {
+        // v3.0.0: Mastery and Awakening scale a whole cast through the
+        // context, so every ability inherits it without knowing it exists.
+        const powerScale = Number(ctx?.powerScale);
+        if (Number.isFinite(powerScale) && powerScale > 0 && powerScale !== 1) amount *= powerScale;
         if (ctx?.player === undefined) return refuse('no_attacker');
         try {
             if (!ctx.player.isValid) return refuse('invalid_attacker');

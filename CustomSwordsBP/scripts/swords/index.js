@@ -39,6 +39,11 @@ import { sandstormSword } from './sandstorm_sword.js';
 import { boneSword } from './bone_sword.js';
 import { lunarSword } from './lunar_sword.js';
 import { redstoneSword } from './redstone_sword.js';
+import { mirrorSword } from './mirror_sword.js';
+import { starfallSword } from './starfall_sword.js';
+import { runeSword } from './rune_sword.js';
+import { phoenixSword } from './phoenix_sword.js';
+import { chaosSword } from './chaos_sword.js';
 
 /** @type {readonly import('../core/types.js').SwordDefinition[]} */
 export const SWORDS = Object.freeze([
@@ -68,4 +73,9 @@ export const SWORDS = Object.freeze([
     boneSword,
     lunarSword,
     redstoneSword,
+    mirrorSword,
+    starfallSword,
+    runeSword,
+    phoenixSword,
+    chaosSword,
 ]);

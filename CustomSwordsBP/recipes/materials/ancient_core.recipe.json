@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:ancient_core_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "E E",
+      " D ",
+      "ENE"
+    ],
+    "key": {
+      "E": {
+        "item": "custom_swords:elemental_essence"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "N": {
+        "item": "minecraft:netherite_scrap"
+      }
+    },
+    "unlock": [
+      {
+        "item": "custom_swords:elemental_essence"
+      }
+    ],
+    "result": "custom_swords:ancient_core"
+  }
+}

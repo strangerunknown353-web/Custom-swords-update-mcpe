@@ -221,6 +221,22 @@ export class TargetingService {
                 return this.cone(ctx, { ...query, coneAngleDegrees: spec.angleDegrees ?? 60 });
             case 'single':
             case 'ray': {
+                // v3.0.0 fix: an on-hit passive acts on the entity the sword
+                // actually struck. Re-aiming along the view ray (the v2
+                // behaviour) could pick a different mob, or miss entirely when
+                // the blow landed off-centre.
+                if (ctx.target !== undefined && (ctx.activation === 'attack' || ctx.activation === 'sneak_attack')) {
+                    if (
+                        this.isTargetable(ctx.target, {
+                            casterId: ctx.playerId,
+                            includePlayers: spec.includePlayers,
+                            allowedCategories: ctx.allowedTargets,
+                        })
+                    ) {
+                        return [ctx.target];
+                    }
+                    return [];
+                }
                 const hit = this.raycast(ctx, {
                     range,
                     includePlayers: spec.includePlayers,

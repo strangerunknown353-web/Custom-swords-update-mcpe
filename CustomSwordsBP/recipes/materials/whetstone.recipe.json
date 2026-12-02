@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:whetstone_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " F ",
+      "SSS"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:flint"
+      },
+      "S": {
+        "item": "minecraft:smooth_stone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:flint"
+      }
+    ],
+    "result": {
+      "item": "custom_swords:whetstone",
+      "count": 2
+    }
+  }
+}

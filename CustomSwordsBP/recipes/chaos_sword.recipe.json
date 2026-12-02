@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:chaos_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " S ",
+      "OCO",
+      " E "
+    ],
+    "key": {
+      "S": {
+        "item": "custom_swords:mythic_shard"
+      },
+      "O": {
+        "item": "minecraft:crying_obsidian"
+      },
+      "C": {
+        "item": "custom_swords:ancient_core"
+      },
+      "E": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "unlock": [
+      {
+        "item": "custom_swords:mythic_shard"
+      }
+    ],
+    "result": "custom_swords:chaos_sword"
+  }
+}

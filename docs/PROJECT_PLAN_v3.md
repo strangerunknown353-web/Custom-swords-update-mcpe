@@ -106,7 +106,7 @@ Recipe: Redstone Block, Diamond, Redstone Block / Repeater / Comparator
 | A5 | Repeater | bolster | Haste II and Speed I for 8s |
 | P | **Conductor** | NEW `conductor` | Every hit stores 1 charge (max 10), shown as a bar on the action bar |
 
-### 6. Mirror Sword — Epic §d
+### 6. Mirror Sword — Epic §d ✅ *built in Step 3*
 *"It shows the enemy exactly what they are about to do — to themselves."*
 Damage 7 (8) · Durability 1000 · Repair: Glass
 Recipe: Glass Pane ×2, Amethyst Shard, Diamond, Quartz
@@ -115,12 +115,12 @@ Recipe: Glass Pane ×2, Amethyst Shard, Diamond, Quartz
 |---|---|---|---|
 | A1 | **Reflect** | NEW `reflect` | For 3s, 60% of melee damage you take is sent back to the attacker |
 | A2 | Shatterglass | burst | A ring of glass shards (5 damage) |
-| A3 | Mirror Image | blink | Blink backward, gain Invisibility, and leave nearby enemies confused (Nausea, Slowness) |
+| A3 | Mirror Step | blink | Flash 7 blocks forward and dazzle enemies where you land (Nausea, Slowness) |
 | A4 | Prism Beam | beam | A beam that hits up to 4 enemies in a line |
-| A5 | Glass Ward | ward | Short Resistance II bubble |
+| A5 | Glass Ward | bolster | Resistance II for 5s and absorption |
 | P | **Refraction** | NEW passive | 20% chance the hit also strikes a second nearby enemy for half damage |
 
-### 7. Starfall Sword — Legendary §6
+### 7. Starfall Sword — Legendary §6 ✅ *built in Step 3*
 *"Each star on the blade is a promise. The sky keeps it."*
 Damage 8 (9) · Durability 1500 · Repair: Glowstone
 Recipe: Ancient Sword Core, Glowstone ×2, Diamond Block, End Rod
@@ -133,12 +133,12 @@ Recipe: Ancient Sword Core, Glowstone ×2, Diamond Block, End Rod
 | A4 | Comet Dash | blink | 8-block dash that deals damage where you land |
 | A5 | Supernova | nova | A large blast around you |
 | A6 | Astral Shield | bolster | Absorption II and Resistance I |
-| P | **Stardust** | NEW passive | Hits mark the target for 5s. Abilities deal +3 to marked targets |
+| P | **Stardust** | NEW `stardust` | Each hit places a star on the target. The 3rd star detonates for +5 damage |
 
-### 8. Rune Sword — Legendary §6
+### 8. Rune Sword — Legendary §6 ✅ *built in Step 3*
 *"Written, not forged. Read it aloud at your peril."*
 Damage 8 (9) · Durability 1400 · Repair: Lapis Block
-Recipe: Ancient Sword Core, Lapis Block ×2, Enchanted Book, Amethyst Shard
+Recipe: Ancient Sword Core / Lapis Block, Book, Lapis Block / Amethyst Shard
 
 | # | Ability | Type | Effect |
 |---|---|---|---|
@@ -146,27 +146,27 @@ Recipe: Ancient Sword Core, Lapis Block ×2, Enchanted Book, Amethyst Shard
 | A2 | **Rune of Flame** | NEW `glyph` | Fire rune: sets enemies on fire, 1.5 damage per second |
 | A3 | **Rune of Frost** | NEW `glyph` | Frost rune: Slowness III and Mining Fatigue |
 | A4 | Arcane Missiles | `swarm` | 6 homing arcane bolts |
-| A5 | Spell Surge | surge | Arcane shockwave that knocks enemies back |
+| A5 | Arcane Shockwave | repulse | Arcane wave that knocks enemies back, 4 damage |
 | A6 | Mana Shield | ward | Absorbs the next hits |
 | P | **Spellweave** | NEW passive | Casting any active makes your next 2 melee hits deal +3 magic damage |
 
-### 9. Phoenix Sword — Mythic §c
+### 9. Phoenix Sword — Mythic §c ✅ *built in Step 3*
 *"It has died more times than you have. It always comes back."*
 Damage 9 (10) · Durability 2000 · Repair: Blaze Rod
 Recipe: Mythic Shard, Ancient Sword Core, Blaze Rod ×2, Totem of Undying
 
 | # | Ability | Type | Effect |
 |---|---|---|---|
-| A1 | **Blazing Rebirth** | NEW `rebirth` | Arms a blessing for 60s. If your health drops below 4 HP, you are healed to 50%, get Resistance III for 3s and send out a fire blast. 5 minute cooldown |
+| A1 | **Blazing Rebirth** | NEW `rebirth` | Arms a blessing for 60s. If you drop below 3 hearts without dying, you're healed to 50%, get Resistance III and Fire Resistance, and send out an 8-damage fire blast. 5-minute cooldown |
 | A2 | Phoenix Dive | leap | Fiery landing burst |
 | A3 | Firewing Slash | `crescent` | Fire crescent that ignites enemies |
 | A4 | Cinder Storm | `vortex` | Whirlwind of fire |
-| A5 | Rising Flame | nova | Fire blast around you |
+| A5 | Rising Flame | burst | Fire blast around you, 7 damage, burns |
 | A6 | Sunfire Beam | beam | A burning beam |
 | A7 | Healing Flames | bolster | Heals 8 and gives Fire Resistance |
 | P | **Ashen Heart** | NEW passive | Below 30% HP, your hits set the target on fire and heal you 1 |
 
-### 10. Chaos Sword — Mythic §c
+### 10. Chaos Sword — Mythic §c ✅ *built in Step 3*
 *"No two swings agree on what it is."*
 Damage 9 (10) · Durability 2000 · Repair: Crying Obsidian
 Recipe: Mythic Shard, Ancient Sword Core, Crying Obsidian ×2, Echo Shard
@@ -182,13 +182,36 @@ Recipe: Mythic Shard, Ancient Sword Core, Crying Obsidian ×2, Echo Shard
 | A7 | Coinflip Ward | bolster + random | A random buff set (Strength, Speed, Resistance or Regeneration) |
 | P | **Discord** | NEW passive | Every hit applies a random negative effect for 2s |
 
-**New ability modules:** Step 2 built `swarm`, `vortex`, `spike_line`, `crescent`, `capacitor`, `trap`, `pollinate`, `abrasion`, `bonebreaker`, `moon_phase` and `conductor`. Step 3 adds the rest.
+**New ability modules:** Step 3 built `reflect`, `meteor`, `glyph`, `rebirth`, `chaos` (roll and wild modes), `refraction`, `stardust`, `spellweave`, `ashen_heart` and `discord`. Step 2 built `swarm`, `vortex`, `spike_line`, `crescent`, `capacitor`, `trap`, `pollinate`, `abrasion`, `bonebreaker`, `moon_phase` and `conductor`. Step 3 adds the rest.
 
 Originally planned list: `swarm`, `vortex`, `spike_line`, `crescent`, `capacitor`, `trap`, `reflect`, `meteor`, `glyph`, `rebirth`, `chaos`, plus the passives pollinate, abrasion, bonebreaker, moon_phase, conductor, refraction, stardust, spellweave, ashen_heart and discord.
 
 ---
 
-## New features ("many things")
+## New features: ✅ built in Step 3
+
+What was built (tested in Node; not yet tested in-game):
+
+- **Mastery 1–5.** Levels at 0/10/30/75/150 kills. +5% power and −5% cooldowns per level. Level 5 adds a Master aura.
+- **Awakening.** A Resonance meter (+8 per hit, +4 per cast, +15 per kill, plus streak bonuses). When it's full, a golden halo appears and the next power deals ×1.5 damage with no cooldown.
+- **Kill streaks.** Double Kill, Triple Kill, Rampage and Unstable, with sounds and bonus Resonance.
+- **Live tooltips.** Each sword shows its rarity, damage, power count, passive and a mastery progress bar.
+- **Collection and 9 milestones**, with title popups and fireworks particles.
+- **7 new items:**
+  - Elemental Essence (4% drop from kills)
+  - Ancient Sword Core (crafted)
+  - Mythic Shard (from the Wither ×2, Ender Dragon ×3, Warden and Elder Guardian)
+  - Resonance Crystal (fills the meter)
+  - Mastery Tome (+1 level)
+  - Sword Crate (a random sword: 40/32/20/7/1% by rarity)
+  - Whetstone (repairs 25%)
+- **Guide Book v3.** New pages: What's New, Mastery & Awakening, Items & Materials, My Collection and Settings. Each sword page shows your own progress.
+- **Settings.** Per-player toggles for HUD messages, popups, auras and the ready chime.
+- **Effects and sounds.** Equip flourish, kill flourish, level-up spiral, Awakened burst, Mythic and Master idle aura, crate-opening animation, a low-durability warning, and 33 new sound presets.
+- **Admin `/scriptevent` commands:** `custom_swords:give_all`, `give_items`, `mastery <1-5>`, `awaken`, `crate`, `stats`, `reset_progress`.
+- **Fix to v2:** on-hit passives now always act on the mob you actually struck.
+
+### Original feature plan
 
 1. **Sword Mastery.** Every sword levels from 1 to 5 by getting kills with it. Each level gives −5% cooldowns and +0.5 ability damage. Level 5 unlocks a "Master" title and a faint particle aura while you hold the sword. Progress is saved per player in dynamic properties.
 2. **Awakening.** Hits fill a Resonance meter (0–100%). When it is full, your next cast is **Awakened**: ×1.5 damage, bigger radius and no cooldown. The meter shows on the action bar.

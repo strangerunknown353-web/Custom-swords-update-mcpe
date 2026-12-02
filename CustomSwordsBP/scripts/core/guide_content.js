@@ -67,6 +67,11 @@ export function howToPlayPage() {
                 `${colorize('legendary', 'Legendary')} 6   ${colorize('mythic', 'Mythic')} 7`,
             '(plus one passive on every sword)',
             '',
+            '§lGrowing stronger (v3.0)§r',
+            '§e• Mastery§r - kills level each sword 1-5.',
+            '§e• Resonance§r - when full, your next power is Awakened.',
+            '§e• Essence§r - 4% drop from kills; craft Cores, Crates and more.',
+            '',
             '§lThis book§r',
             'Craft another from a §eBook + Stick§r (any arrangement).',
         ].join('\n'),
@@ -177,4 +182,102 @@ export function indexPage(swords) {
             'Crouch to switch power, use to cast.\n' +
             'Pick a sword to see its recipe and powers.',
     };
+}
+
+// ---------------------------------------------------------------- v3.0.0 pages
+
+/** @returns {{ title: string, body: string }} */
+export function whatsNewPage(swords) {
+    const shipped = guideOrder(swords);
+    return {
+        title: "What's new in 3.0",
+        body: [
+            `§l§6Custom Swords 3.0§r - ${shipped.length} swords`,
+            '',
+            '§l10 new swords§r',
+            `${colorize('uncommon', 'Hive')}  ${colorize('rare', 'Sandstorm')}  ${colorize('rare', 'Bone')}  ${colorize('epic', 'Lunar')}  ${colorize('epic', 'Redstone')}`,
+            `${colorize('epic', 'Mirror')}  ${colorize('legendary', 'Starfall')}  ${colorize('legendary', 'Rune')}  ${colorize('mythic', 'Phoenix')}  ${colorize('mythic', 'Chaos')}`,
+            '',
+            '§lNew systems§r',
+            '§e• Mastery§r - swords level up from kills (1-5).',
+            '§e• Awakening§r - fill Resonance, empower a power.',
+            '§e• Collection§r - hold every sword, earn milestones.',
+            '§e• Live tooltips§r - rarity, damage and mastery on the sword.',
+            '',
+            '§lNew items§r',
+            'Elemental Essence, Ancient Sword Core, Mythic Shard,',
+            'Resonance Crystal, Mastery Tome, Sword Crate, Whetstone.',
+            '',
+            '§lNew powers§r',
+            'Meteors, rune circles, traps, spike lines, crescent waves,',
+            'storms that follow you, reflection, rebirth - and Chaos.',
+            '',
+            '§lBetter everywhere§r',
+            '§7Passives now always hit the mob you struck. Remastered',
+            '§7textures. Equip, kill and level-up effects. New sounds.',
+        ].join('\n'),
+    };
+}
+
+/** @returns {{ title: string, body: string }} */
+export function masteryPage(masteryKills, step, awakenPower) {
+    const rows = masteryKills.map((kills, i) => `  §6Level ${i + 1}§r  ${kills} kills  §7+${Math.round(i * step * 100)}% power, -${Math.round(i * step * 100)}% cooldowns§r`);
+    return {
+        title: 'Mastery & Awakening',
+        body: [
+            '§l§6Mastery§r',
+            'Every sword levels up on its own as you get kills with it.',
+            ...rows,
+            'Level 5 swords glow with a Master aura.',
+            '',
+            '§l§eAwakening§r',
+            'Landing hits, casting powers and getting kills fills your',
+            '§eResonance§r meter. When it is full, a golden halo appears',
+            `and your §enext power is Awakened§r: x${awakenPower} power and no cooldown.`,
+            'Resonance resets when you die.',
+            '',
+            '§7Tip: a Resonance Crystal fills the meter instantly.',
+        ].join('\n'),
+    };
+}
+
+/**
+ * @param {readonly { name: string, blurb: string, recipe?: { pattern: readonly string[], key: Record<string, string>, count?: number } }[]} items
+ */
+export function itemsPage(items) {
+    const lines = ['§lv3 items and how to get them§r', ''];
+    for (const item of items) {
+        lines.push(`${item.name}`, `§7${item.blurb}§r`);
+        if (item.recipe !== undefined) {
+            lines.push(...recipeLines(item.recipe));
+            if ((item.recipe.count ?? 1) > 1) lines.push(`  §7makes ${item.recipe.count}§r`);
+        }
+        lines.push('');
+    }
+    return { title: 'Items & Materials', body: lines.join('\n') };
+}
+
+/**
+ * @param {readonly import('./types.js').SwordDefinition[]} swords
+ * @param {{ collected: string[], kills: Record<string, number>, milestones: string[] }} profile
+ * @param {(kills: number) => number} levelOf
+ * @param {Record<string, { title: string }>} milestones
+ */
+export function collectionPage(swords, profile, levelOf, milestones) {
+    const shipped = guideOrder(swords);
+    const owned = shipped.filter((s) => profile.collected.includes(s.id)).length;
+    const lines = [`§lCollection: ${owned}/${shipped.length}§r`, ''];
+    for (const sword of shipped) {
+        if (profile.collected.includes(sword.id)) {
+            const kills = Number(profile.kills[sword.id]) || 0;
+            lines.push(`§a+§r ${colorize(sword.rarity, sword.name)}  §6Mastery ${levelOf(kills)}§7 (${kills} kills)§r`);
+        } else {
+            lines.push(`§8- ${sword.name} (not yet held)§r`);
+        }
+    }
+    lines.push('', `§lMilestones ${profile.milestones.length}/${Object.keys(milestones).length}§r`);
+    for (const [id, m] of Object.entries(milestones)) {
+        lines.push(profile.milestones.includes(id) ? `§a+§r ${m.title}§r` : `§8- ${m.title.replace(/§./g, '')}§r`);
+    }
+    return { title: 'My Collection', body: lines.join('\n') };
 }

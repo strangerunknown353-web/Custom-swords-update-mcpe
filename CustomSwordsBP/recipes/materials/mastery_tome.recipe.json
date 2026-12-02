@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:mastery_tome_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ELE",
+      "EBE"
+    ],
+    "key": {
+      "E": {
+        "item": "custom_swords:elemental_essence"
+      },
+      "L": {
+        "item": "minecraft:lapis_lazuli"
+      },
+      "B": {
+        "item": "minecraft:book"
+      }
+    },
+    "unlock": [
+      {
+        "item": "custom_swords:elemental_essence"
+      }
+    ],
+    "result": "custom_swords:mastery_tome"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:rune_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " C ",
+      "LBL",
+      " A "
+    ],
+    "key": {
+      "C": {
+        "item": "custom_swords:ancient_core"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      },
+      "B": {
+        "item": "minecraft:book"
+      },
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "unlock": [
+      {
+        "item": "custom_swords:ancient_core"
+      }
+    ],
+    "result": "custom_swords:rune_sword"
+  }
+}

@@ -363,6 +363,56 @@ export const VISUAL_PROFILES = Object.freeze({
         impactSound: 'redstone_impact',
     }),
 
+    /** Mirror: hard white light and glass mist. Mirror Sword. */
+    mirror: Object.freeze({
+        caster: 'minecraft:endrod',
+        target: 'minecraft:critical_hit_emitter',
+        trail: 'minecraft:endrod',
+        accent: 'minecraft:water_evaporation_bucket_emitter',
+        castSound: 'mirror_cast',
+        impactSound: 'mirror_impact',
+    }),
+
+    /** Star: blue comet fire, white starlight, a totem-gold flash. Starfall Sword. */
+    star: Object.freeze({
+        caster: 'minecraft:blue_flame_particle',
+        target: 'minecraft:totem_particle',
+        trail: 'minecraft:endrod',
+        accent: 'minecraft:endrod',
+        castSound: 'star_cast',
+        impactSound: 'star_impact',
+    }),
+
+    /** Rune: spell swirls and enchanting motes. Rune Sword. */
+    rune: Object.freeze({
+        caster: 'minecraft:evoker_spell',
+        target: 'minecraft:lab_table_misc_mystical_particle',
+        trail: 'minecraft:evoker_spell',
+        accent: 'minecraft:end_chest',
+        castSound: 'rune_cast',
+        impactSound: 'rune_impact',
+    }),
+
+    /** Phoenix: golden flame and rebirth sparks. Phoenix Sword. */
+    phoenix: Object.freeze({
+        caster: 'minecraft:basic_flame_particle',
+        target: 'minecraft:totem_particle',
+        trail: 'minecraft:candle_flame_particle',
+        accent: 'minecraft:lava_particle',
+        castSound: 'phoenix_cast',
+        impactSound: 'phoenix_impact',
+    }),
+
+    /** Chaos: portal static, angry sparks, dragon breath. Chaos Sword. */
+    chaos: Object.freeze({
+        caster: 'minecraft:mob_portal',
+        target: 'minecraft:villager_angry',
+        trail: 'minecraft:dragon_breath_trail',
+        accent: 'minecraft:sculk_sensor_redstone_particle',
+        castSound: 'chaos_cast',
+        impactSound: 'chaos_impact',
+    }),
+
     /** The framework's neutral default. */
     arcane: Object.freeze({
         caster: 'minecraft:critical_hit_emitter',

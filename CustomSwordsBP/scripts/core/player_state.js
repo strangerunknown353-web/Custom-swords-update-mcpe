@@ -208,6 +208,52 @@ export class PlayerStateStore {
         return elapsed < 0 ? Number.POSITIVE_INFINITY : elapsed;
     }
 
+    // ------------------------------------------------------------ v3.0.0
+    // Guards: short-lived, life-scoped reactions to the wielder being hurt
+    // (Mirror's Reflect, Phoenix's Blazing Rebirth). `systems/guardians.js`
+    // reads them; abilities only ever add them.
+
+    /**
+     * Installs (or replaces) a named guard until `untilTick`.
+     *
+     * @param {string} playerId
+     * @param {string} name
+     * @param {{ untilTick: number, onHurt: (hurt: { attacker: any, damage: number, healthAfter: number, cause: string }) => boolean | void }} guard
+     *   `onHurt` returns `true` to consume the guard.
+     */
+    addGuard(playerId, name, guard) {
+        this.update(playerId, lifeKey('guards'), undefined, (current) => {
+            const map = current instanceof Map ? current : new Map();
+            map.set(name, guard);
+            return map;
+        });
+    }
+
+    /**
+     * Live guards for a player, dropping any that expired before `tick`.
+     *
+     * @param {string} playerId
+     * @param {number} tick
+     * @returns {[string, any][]}
+     */
+    activeGuards(playerId, tick) {
+        const map = this.get(playerId, lifeKey('guards'), undefined);
+        if (!(map instanceof Map)) return [];
+        for (const [name, guard] of map) {
+            if (!(guard?.untilTick >= tick)) map.delete(name);
+        }
+        return [...map.entries()];
+    }
+
+    /**
+     * @param {string} playerId
+     * @param {string} name
+     */
+    removeGuard(playerId, name) {
+        const map = this.get(playerId, lifeKey('guards'), undefined);
+        if (map instanceof Map) map.delete(name);
+    }
+
     /**
      * @param {string} playerId
      * @param {string} key

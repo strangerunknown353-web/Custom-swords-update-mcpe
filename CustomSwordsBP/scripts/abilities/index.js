@@ -55,6 +55,16 @@ import { abrasion } from './builtin/abrasion.js';
 import { bonebreaker } from './builtin/bonebreaker.js';
 import { moonPhase } from './builtin/moon_phase.js';
 import { conductor } from './builtin/conductor.js';
+import { reflect } from './builtin/reflect.js';
+import { meteor } from './builtin/meteor.js';
+import { glyph } from './builtin/glyph.js';
+import { rebirth } from './builtin/rebirth.js';
+import { chaos } from './builtin/chaos.js';
+import { refraction } from './builtin/refraction.js';
+import { stardust } from './builtin/stardust.js';
+import { spellweave } from './builtin/spellweave.js';
+import { ashenHeart } from './builtin/ashen_heart.js';
+import { discord } from './builtin/discord.js';
 
 /** @type {readonly import('../core/types.js').AbilityDefinition[]} */
 export const ABILITIES = Object.freeze([
@@ -100,4 +110,14 @@ export const ABILITIES = Object.freeze([
     bonebreaker,
     moonPhase,
     conductor,
+    reflect,
+    meteor,
+    glyph,
+    rebirth,
+    chaos,
+    refraction,
+    stardust,
+    spellweave,
+    ashenHeart,
+    discord,
 ]);

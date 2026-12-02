@@ -236,6 +236,8 @@
  * @property {KnockbackSpec | undefined} knockback From the binding, when declared.
  * @property {Record<string, any>} params Ability defaults merged with binding params.
  * @property {ServiceContainer} services
+ * @property {number} [powerScale] v3.0.0: multiplier on every point of damage this cast deals (Mastery, Awakening).
+ * @property {boolean} [awakened] v3.0.0: true when this cast spent a full Resonance meter.
  */
 
 /**

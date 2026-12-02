@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "custom_swords:mastery_tome",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 16,
+      "minecraft:icon": {
+        "textures": {
+          "default": "cs_mastery_tome"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.custom_swords:mastery_tome"
+      },
+      "minecraft:glint": true,
+      "custom_swords:consumable": {}
+    }
+  }
+}

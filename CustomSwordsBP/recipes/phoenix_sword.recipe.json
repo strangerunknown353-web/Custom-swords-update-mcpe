@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:phoenix_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " S ",
+      "BCB",
+      " T "
+    ],
+    "key": {
+      "S": {
+        "item": "custom_swords:mythic_shard"
+      },
+      "B": {
+        "item": "minecraft:blaze_rod"
+      },
+      "C": {
+        "item": "custom_swords:ancient_core"
+      },
+      "T": {
+        "item": "minecraft:totem_of_undying"
+      }
+    },
+    "unlock": [
+      {
+        "item": "custom_swords:mythic_shard"
+      }
+    ],
+    "result": "custom_swords:phoenix_sword"
+  }
+}

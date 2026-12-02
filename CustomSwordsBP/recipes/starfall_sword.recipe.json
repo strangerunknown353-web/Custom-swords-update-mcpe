@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:starfall_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " C ",
+      "GDG",
+      " E "
+    ],
+    "key": {
+      "C": {
+        "item": "custom_swords:ancient_core"
+      },
+      "G": {
+        "item": "minecraft:glowstone"
+      },
+      "D": {
+        "item": "minecraft:diamond_block"
+      },
+      "E": {
+        "item": "minecraft:end_rod"
+      }
+    },
+    "unlock": [
+      {
+        "item": "custom_swords:ancient_core"
+      }
+    ],
+    "result": "custom_swords:starfall_sword"
+  }
+}

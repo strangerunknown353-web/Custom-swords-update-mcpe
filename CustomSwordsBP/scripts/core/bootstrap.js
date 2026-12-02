@@ -47,6 +47,9 @@ import { CombatSystem } from '../systems/combat.js';
 import { EnvironmentService } from '../systems/environment.js';
 import { FxService } from '../systems/fx.js';
 import { GuideUi } from '../systems/guide_ui.js';
+import { CatalogueService } from '../systems/catalogue.js';
+import { GuardianSystem } from '../systems/guardians.js';
+import { ProgressionService } from '../systems/progression.js';
 
 import { ABILITIES } from '../abilities/index.js';
 import { SWORDS } from '../swords/index.js';
@@ -159,14 +162,22 @@ export function createFramework(options = {}) {
         config: CONFIG,
     };
 
+    // v3.0.0: read-only catalogue for Chaos Sword, guardians for Reflect and
+    // Rebirth.
+    services.catalogue = new CatalogueService({ swords, abilities });
+    const guardians = new GuardianSystem({ state, clock, log });
+    // v3.0.0: Mastery, Awakening, collection, milestones, drops, consumables.
+    services.progression = new ProgressionService({ swords, identifier, services, clock, log });
+
     // --- Engine ------------------------------------------------------------
     const gate = new AbilityGate({ abilities, identifier, cooldowns, config: CONFIG, log });
     const executor = new AbilityExecutor({ abilities, gate, services, clock });
     const selector = new AbilitySelector({ swords, log });
     const router = new InputRouter({ identifier, swords, executor, selector, feedback, clock, config: CONFIG, log });
-    const guide = new GuideUi(swordDefinitions, log);
+    const guide = new GuideUi(swordDefinitions, log, services.progression);
+    diagnostics.extend((command, player, message) => services.progression.command(command, player, message));
 
-    return { abilities, swords, identifier, diagnostics, services, gate, executor, selector, router, guide, problems };
+    return { abilities, swords, identifier, diagnostics, services, gate, executor, selector, router, guide, guardians, problems };
 }
 
 /**
@@ -205,6 +216,7 @@ export function start() {
             reportProblems(framework.problems);
             framework.router.register(event.itemComponentRegistry);
             registerGuideBook(framework, event.itemComponentRegistry);
+            framework.services.progression.registerConsumables(event.itemComponentRegistry);
         } catch (error) {
             log.error('Startup failed:', error);
         }
@@ -212,6 +224,8 @@ export function start() {
 
     subscribePlayerLifecycle(framework);
     subscribeSneakSwitching(framework);
+    framework.guardians.subscribe();
+    framework.services.progression.subscribe();
 
     // Diagnostics are exposed as script events rather than a tick loop, so they
     // cost one namespace-filtered subscription and nothing else.
@@ -233,6 +247,7 @@ export function start() {
             log.warn(`Registered but unbound ability(ies): ${unused.join(', ')}.`);
         }
         startMaintenance(framework);
+        system.runInterval(() => framework.services.progression.tick(), 5);
     });
 
     return framework;

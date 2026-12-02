@@ -139,9 +139,21 @@ export class AbilityExecutor {
         const ability = this.abilities.require(binding.abilityId);
 
         /** @type {AbilityContext} */
+        // v3.0.0: progression (Mastery, Awakening) may scale this cast.
+        let mods;
+        try {
+            mods = services.progression?.modifiersFor(player, sword, binding, activation);
+        } catch (error) {
+            services.log.debug('progression.modifiersFor failed:', error);
+        }
+
         let ctx;
         try {
             ctx = this.buildContext(request, ability);
+            if (mods !== undefined) {
+                ctx.powerScale = mods.powerScale;
+                ctx.awakened = mods.awakened === true;
+            }
         } catch (error) {
             services.log.error(`Failed to build context for '${ability.id}':`, error);
             return { ok: false, reason: 'context_error' };
@@ -158,7 +170,15 @@ export class AbilityExecutor {
         }
 
         if (result.ok) {
-            this.startCooldown(player, player.id, cooldownKey, binding);
+            this.startCooldown(player, player.id, cooldownKey, binding, mods?.cooldownScale ?? 1);
+            if (FEEDBACK_ACTIVATIONS.has(activation)) {
+                services.state.set(player.id, 'last_cast', { tick: ctx.currentTick, swordId: sword.id });
+            }
+            try {
+                services.progression?.afterInvoke(player, sword, binding, activation, ctx, result, mods);
+            } catch (error) {
+                services.log.debug('progression.afterInvoke failed:', error);
+            }
             services.fx?.forAbility(ctx);
             if (FEEDBACK_ACTIVATIONS.has(activation)) {
                 services.feedback.abilityUsed(player, binding.label ?? ability.name, result.message);
@@ -201,8 +221,8 @@ export class AbilityExecutor {
      * @param {string} key
      * @param {AbilityBinding} binding
      */
-    startCooldown(player, playerId, key, binding) {
-        const ticks = binding.cooldownTicks ?? 0;
+    startCooldown(player, playerId, key, binding, scale = 1) {
+        const ticks = Math.round((binding.cooldownTicks ?? 0) * (Number.isFinite(scale) ? Math.max(0, scale) : 1));
         if (ticks <= 0) return;
         this.services.cooldowns.start(playerId, key, ticks);
 

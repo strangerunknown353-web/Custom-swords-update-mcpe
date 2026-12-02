@@ -49,6 +49,15 @@ export class Diagnostics {
      *
      * @param {import('@minecraft/server').ScriptEventCommandMessageAfterEvent} event
      */
+    /**
+     * v3.0.0: adds handlers for commands this class does not know.
+     *
+     * @param {(command: string, player: Player | undefined, message: string) => string[] | undefined} handler
+     */
+    extend(handler) {
+        this.extension = handler;
+    }
+
     handle(event) {
         try {
             const command = localNameOf(event.id);
@@ -67,10 +76,18 @@ export class Diagnostics {
                 case 'abilities':
                     this.reply(player, this.renderAbilities());
                     return;
-                default:
+                default: {
+                    // v3.0.0: progression/admin commands.
+                    const lines = this.extension?.(command, player, event.message ?? '');
+                    if (lines !== undefined) {
+                        this.reply(player, lines);
+                        return;
+                    }
                     this.reply(player, [
-                        `§cUnknown command '${command}'. Try: list, held, info <id>, abilities.`,
+                        `§cUnknown command '${command}'. Try: list, held, info <id>, abilities, ` +
+                            'give_all, give_items, mastery <1-5>, awaken, crate, stats, reset_progress.',
                     ]);
+                }
             }
         } catch (error) {
             this.log.error('Diagnostics command failed:', error);
