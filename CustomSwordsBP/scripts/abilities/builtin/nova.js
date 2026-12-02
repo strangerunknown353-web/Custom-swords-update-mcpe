@@ -39,6 +39,8 @@ export const nova = {
         shatterBonus: 5,
         /** Points in the expanding ring drawn at the burst's edge. */
         ringPoints: 20,
+        /** Word used in the action-bar result, e.g. "4 frozen". v3.0.0. */
+        verb: 'caught',
     },
 
     /**
@@ -122,7 +124,7 @@ export const nova = {
 
         return {
             ok: true,
-            message: shattered > 0 ? `${targets.length} frozen · ${shattered} shattered` : `${targets.length} frozen`,
+            message: shattered > 0 ? `${targets.length} ${params.verb} · ${shattered} shattered` : `${targets.length} ${params.verb}`,
         };
     },
 };

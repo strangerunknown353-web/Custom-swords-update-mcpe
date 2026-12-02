@@ -163,6 +163,8 @@
  *   Lets a sword present "Frost Nova" while binding the generic, reusable `nova` ability — the
  *   ability id stays a behaviour name so other swords can bind it, and the flavour lives with
  *   the sword that owns it.
+ * @property {string} [summary] One-line, player-facing description shown in the guide book (v3.0.0).
+ * @property {string} [visual] Visual profile name from `core/visual_profiles.js`.
  * @property {TargetingSpec} [targeting] Defaults to `{ type: 'self' }`.
  * @property {EffectSpec[]} [effects] Applied to each affected target.
  * @property {ParticleSpec[]} [particles]

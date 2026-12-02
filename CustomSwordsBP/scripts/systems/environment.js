@@ -86,6 +86,44 @@ export class EnvironmentService {
     }
 
     /**
+     * Whether it is night where `dimension` is: the overworld with the sun
+     * below the horizon. The Nether and the End have no night — and no moon.
+     *
+     * @param {Dimension} dimension
+     * @returns {boolean}
+     */
+    isNight(dimension) {
+        if (!this.isSunlit(dimension)) return false;
+        try {
+            const time = this.clock.getTimeOfDay();
+            if (!Number.isFinite(time)) return false;
+            return time >= 12500 && time <= 23500;
+        } catch {
+            return false;
+        }
+    }
+
+    /**
+     * The current moon phase, 0 (full) to 7 (waxing gibbous), as the engine's
+     * `MoonPhase` enum numbers it. `undefined` when the clock cannot say.
+     *
+     * Lunar Sword's passive reads this, so a full moon is a real event.
+     *
+     * @returns {number | undefined}
+     */
+    moonPhase() {
+        try {
+            const reader = /** @type {any} */ (this.clock).getMoonPhase;
+            if (typeof reader !== 'function') return undefined;
+            const phase = Number(reader.call(this.clock));
+            return Number.isInteger(phase) && phase >= 0 && phase <= 7 ? phase : undefined;
+        } catch (error) {
+            this.log.debug('environment.moonPhase failed:', error);
+            return undefined;
+        }
+    }
+
+    /**
      * Whether the sun reaches this dimension at all.
      *
      * @param {Dimension} dimension

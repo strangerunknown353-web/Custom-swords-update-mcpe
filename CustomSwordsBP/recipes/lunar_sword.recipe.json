@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:lunar_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PGP",
+      " D ",
+      " Q "
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:phantom_membrane"
+      },
+      "G": {
+        "item": "minecraft:glowstone"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "Q": {
+        "item": "minecraft:quartz_block"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:phantom_membrane"
+      }
+    ],
+    "result": "custom_swords:lunar_sword"
+  }
+}

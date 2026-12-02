@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:sandstorm_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SCS",
+      " G ",
+      " B "
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:sand"
+      },
+      "C": {
+        "item": "minecraft:cactus"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "B": {
+        "item": "minecraft:blaze_rod"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:cactus"
+      }
+    ],
+    "result": "custom_swords:sandstorm_sword"
+  }
+}

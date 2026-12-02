@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:hive_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " B ",
+      "CIC",
+      " S "
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:honey_bottle"
+      },
+      "C": {
+        "item": "minecraft:honeycomb"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:honeycomb"
+      }
+    ],
+    "result": "custom_swords:hive_sword"
+  }
+}

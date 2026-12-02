@@ -101,6 +101,8 @@ export function recipeLines(recipe) {
  * @returns {string}
  */
 export function describePower(binding) {
+    // v3.0.0: a hand-written one-liner beats the generic description below.
+    if (typeof binding.summary === 'string' && binding.summary.length > 0) return binding.summary;
     const t = binding.targeting ?? { type: 'self' };
     const p = binding.params ?? {};
     const id = binding.abilityId;

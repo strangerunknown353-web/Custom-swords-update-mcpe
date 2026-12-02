@@ -40,71 +40,71 @@ All 10 new swords use their full allowance. Abilities marked **NEW** are new abi
 
 ## The 10 new swords
 
-### 1. Hive Sword — Uncommon §a
+### 1. Hive Sword — Uncommon §a ✅ *built in Step 2*
 *"Hums faintly. Something inside it is still working."*
-Damage 6 (7 effective) · Durability 500 · Repair: Honeycomb
-Recipe: Honeycomb ×2, Honey Bottle, Iron Ingot, Stick
+Damage 5 (6 effective) · Durability 560 · Repair: Honeycomb
+Recipe: Honey Bottle / Honeycomb, Iron Ingot, Honeycomb / Stick
 
 | # | Ability | Type | Effect |
 |---|---|---|---|
-| A1 | **Swarm Sting** | NEW `swarm` | Releases 5 stinging bees that home onto up to 3 enemies within 8 blocks. Each sting deals 1.5 and applies Poison I for 3s |
-| A2 | Honey Trap | entangle | Sticky 3-block pool: Slowness III for 4s, no jumping |
+| A1 | **Swarm Sting** | NEW `swarm` | 5 homing stings split between up to 3 enemies within 8 blocks. 1.5 damage each, plus Poison |
+| A2 | Honey Trap | entangle | Sticky honey around you (5 blocks): Slowness III and Mining Fatigue, and heals you for each enemy caught |
 | A3 | Royal Jelly | bolster | Heals 4 and gives Regeneration II for 5s |
-| P | **Pollinate** | NEW passive | Every 4th hit heals you 1 HP and gives the target Poison for 2s |
+| P | **Pollinate** | NEW `pollinate` | Every 4th hit heals you 1 and poisons the target |
 
-### 2. Sandstorm Sword — Rare §9
+### 2. Sandstorm Sword — Rare §9 ✅ *built in Step 2*
 *"Carries a desert in its fuller. Shake it and the desert comes out."*
 Damage 6 (7) · Durability 900 · Repair: Sandstone
-Recipe: Sand ×2, Cactus, Gold Ingot, Blaze Rod
+Recipe: Sand, Cactus, Sand / Gold Ingot / Blaze Rod
 
 | # | Ability | Type | Effect |
 |---|---|---|---|
-| A1 | **Sandstorm** | NEW `vortex` | A 3s whirlwind around you (radius 4): Blindness, Slowness II and 1 damage every 0.5s |
-| A2 | Quicksand | rift | Opens a sink 10 blocks away: Slowness IV, pulls enemies in |
-| A3 | Dune Dash | leap | Fast, low leap forward that kicks up sand |
-| A4 | Mirage Step | blink | Short blink, then 2s of Invisibility |
-| P | **Abrasion** | NEW passive | 25% chance to blind for 2s. Blinded targets take +1 damage |
+| A1 | **Sandstorm** | NEW `vortex` | A 3s whirlwind that follows you (radius 4). 1 damage per pulse, Blindness and Slowness II, and it slowly drags enemies in |
+| A2 | Quicksand | rift | A sinkhole up to 10 blocks away: pulls enemies in, Slowness IV |
+| A3 | Dune Dash | leap | Long, low leap forward |
+| A4 | Mirage | bolster | Invisibility and Speed II for 4s |
+| P | **Abrasion** | NEW `abrasion` | 25% chance to blind. Blinded targets take +1 damage |
 
-### 3. Bone Sword — Rare §9
+### 3. Bone Sword — Rare §9 ✅ *built in Step 2*
 *"Carved from something big enough that nobody asks what."*
-Damage 7 (8) · Durability 850 · Repair: Bone Block
-Recipe: Bone Block ×2, Skull (any), Iron Ingot, Bone
+Damage 6 (7) · Durability 850 · Repair: Bone Block
+Recipe: Skeleton Skull / Bone Block, Iron Ingot, Bone Block / Bone
 
 | # | Ability | Type | Effect |
 |---|---|---|---|
-| A1 | **Bone Spikes** | NEW `spike_line` | A line of spikes erupts 8 blocks forward, deals 5 damage and launches targets upward |
-| A2 | Marrow Shatter | crush | Heavy slam, Weakness II and Slowness |
-| A3 | Rattle | repulse | Terrifying rattle that knocks enemies away and gives Weakness |
-| A4 | Grave Ward | bolster | Resistance I and 4 absorption hearts |
-| P | **Bonebreaker** | NEW passive | +1 damage for each armour piece the target wears (max +3) |
+| A1 | **Bone Spikes** | NEW `spike_line` | Spikes erupt block by block along the ground for 8 blocks. 5 damage, launches enemies up |
+| A2 | Marrow Shatter | burst | Bone-splinter blast around you: 6 damage, Weakness II |
+| A3 | Rattle | repulse | Throws enemies away, with Weakness and Slowness |
+| A4 | Grave Ward | bolster | Resistance I for 8s and 4 absorption hearts |
+| P | **Bonebreaker** | NEW `bonebreaker` | +1 damage per armour piece the target wears (max +3) |
 
-### 4. Lunar Sword — Epic §d
+### 4. Lunar Sword — Epic §d ✅ *built in Step 2*
 *"Brightest when the sky is darkest."*
 Damage 7 (8) · Durability 1200 · Repair: Phantom Membrane
-Recipe: Phantom Membrane ×2, Glowstone, Diamond, Quartz Block
+Recipe: Phantom Membrane, Glowstone, Phantom Membrane / Diamond / Quartz Block
 
 | # | Ability | Type | Effect |
 |---|---|---|---|
-| A1 | **Crescent Wave** | NEW `crescent` | Sweeps a crescent of moonlight in a 120° cone up to 8 blocks: 6 damage |
-| A2 | Moonbeam | beam | A piercing beam (16 range) that deals 7 damage |
+| A1 | **Crescent Wave** | NEW `crescent` | An expanding crescent sweeps 8 blocks in a 120° arc and hits each enemy as it passes. 6 damage, **+25% at night** |
+| A2 | Moonbeam | beam | Piercing beam (16 blocks): 7 damage, Weakness |
 | A3 | Eclipse | nova | Darkness and Blindness on enemies around you |
-| A4 | Lunar Leap | leap | High leap, then Slow Falling |
-| A5 | Moonlit Veil | bolster | Invisibility, Night Vision and Speed I |
-| P | **Moon Phase** | NEW passive | Bonus damage at night depending on the real moon phase: full moon +3, new moon +0. All abilities deal +25% at night |
+| A4 | Lunar Leap | leap | High, floating leap |
+| A5 | Moonlit Veil | bolster | Invisibility and Speed for 8s, Night Vision for 20s |
+| P | **Moon Phase** | NEW `moon_phase` | At night, bonus damage from the real moon phase: full moon +3 down to new moon +0. Also Weakness |
 
-### 5. Redstone Sword — Epic §d
+### 5. Redstone Sword — Epic §d ✅ *built in Step 2*
 *"Every swing closes a circuit."*
 Damage 7 (8) · Durability 1100 · Repair: Redstone Block
-Recipe: Redstone Block ×2, Repeater, Comparator, Diamond, Iron Ingot
+Recipe: Redstone Block, Diamond, Redstone Block / Repeater / Comparator
 
 | # | Ability | Type | Effect |
 |---|---|---|---|
-| A1 | **Overcharge** | NEW `capacitor` | Releases all stored charge as an area pulse. Damage is 2 plus 1 for every charge (up to 12) |
-| A2 | **Tripwire** | NEW `trap` | Arms an invisible trap at the targeted block for 30s. The first enemy to step in is hit by a 6-damage burst and Slowness |
-| A3 | Piston Punch | repulse | Strong cone knockback |
-| A4 | Signal Chain | chain | Arcs between 4 enemies |
-| A5 | Repeater | tempo | Haste II and Speed I for 8s |
-| P | **Conductor** | NEW passive | Each hit stores 1 charge (max 10), shown on the action bar |
+| A1 | **Overcharge** | NEW `capacitor` | Releases all stored charge around you: 2 + 1 damage per charge (max 12). Won't fire, and keeps the charge, if nothing is in range |
+| A2 | **Tripwire** | NEW `trap` | A hidden trap where you look, armed for 30s (max 2 at once). The first enemy to step on it sets off a 6-damage blast with Slowness III |
+| A3 | Piston Punch | repulse | A cone shove with very strong knockback, 4 damage |
+| A4 | Signal Chain | chain | Jumps between up to 5 enemies, 6 damage |
+| A5 | Repeater | bolster | Haste II and Speed I for 8s |
+| P | **Conductor** | NEW `conductor` | Every hit stores 1 charge (max 10), shown as a bar on the action bar |
 
 ### 6. Mirror Sword — Epic §d
 *"It shows the enemy exactly what they are about to do — to themselves."*
@@ -182,7 +182,9 @@ Recipe: Mythic Shard, Ancient Sword Core, Crying Obsidian ×2, Echo Shard
 | A7 | Coinflip Ward | bolster + random | A random buff set (Strength, Speed, Resistance or Regeneration) |
 | P | **Discord** | NEW passive | Every hit applies a random negative effect for 2s |
 
-**New ability modules (about 19):** `swarm`, `vortex`, `spike_line`, `crescent`, `capacitor`, `trap`, `reflect`, `meteor`, `glyph`, `rebirth`, `chaos`, plus the passives pollinate, abrasion, bonebreaker, moon_phase, conductor, refraction, stardust, spellweave, ashen_heart and discord.
+**New ability modules:** Step 2 built `swarm`, `vortex`, `spike_line`, `crescent`, `capacitor`, `trap`, `pollinate`, `abrasion`, `bonebreaker`, `moon_phase` and `conductor`. Step 3 adds the rest.
+
+Originally planned list: `swarm`, `vortex`, `spike_line`, `crescent`, `capacitor`, `trap`, `reflect`, `meteor`, `glyph`, `rebirth`, `chaos`, plus the passives pollinate, abrasion, bonebreaker, moon_phase, conductor, refraction, stardust, spellweave, ashen_heart and discord.
 
 ---
 

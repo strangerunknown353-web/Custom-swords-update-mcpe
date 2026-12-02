@@ -96,8 +96,32 @@ export function isVanillaEffect(effect) {
 export function suggestEffect(effect) {
     const normalised = normaliseEffect(effect);
     if (normalised === undefined || normalised.length < 3) return undefined;
-    return (
-        VANILLA_EFFECTS.find((known) => known.startsWith(normalised.slice(0, 4))) ??
-        VANILLA_EFFECTS.find((known) => known.includes(normalised) || normalised.includes(known))
-    );
+    // v3.0.0: closest spelling wins. The old prefix match suggested
+    // 'slow_falling' for 'slownes'; edit distance suggests 'slowness'.
+    let best;
+    for (const known of VANILLA_EFFECTS) {
+        const d = editDistance(normalised, known);
+        if (best === undefined || d < best.d) best = { known, d };
+    }
+    if (best !== undefined && best.d <= Math.max(2, Math.floor(normalised.length / 3))) return best.known;
+    return VANILLA_EFFECTS.find((known) => known.includes(normalised) || normalised.includes(known));
+}
+
+/**
+ * Levenshtein distance; small strings only.
+ *
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+function editDistance(a, b) {
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+        const row = [i];
+        for (let j = 1; j <= b.length; j++) {
+            row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = row;
+    }
+    return prev[b.length];
 }

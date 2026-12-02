@@ -272,6 +272,36 @@ export class EffectService {
     }
 
     /**
+     * How many armour pieces an entity is wearing (0..4). Reads the
+     * `minecraft:equippable` component, which players always have and many
+     * armour-wearing mobs (zombies, skeletons, piglins) expose too. Anything
+     * unreadable counts as unarmoured, so a bonus built on it fails towards
+     * *not* granting itself.
+     *
+     * @param {Entity} target
+     * @returns {number}
+     */
+    armorPieces(target) {
+        if (target === undefined || !target.isValid) return 0;
+        try {
+            const equippable = /** @type {any} */ (target.getComponent('minecraft:equippable'));
+            if (equippable === undefined) return 0;
+            let count = 0;
+            for (const slot of ['Head', 'Chest', 'Legs', 'Feet']) {
+                try {
+                    if (equippable.getEquipment(slot) !== undefined) count++;
+                } catch {
+                    // Slot not supported on this entity type.
+                }
+            }
+            return count;
+        } catch (error) {
+            this.log.debug('effects.armorPieces failed:', error);
+            return 0;
+        }
+    }
+
+    /**
      * Sets a target alight.
      *
      * @param {Entity} target

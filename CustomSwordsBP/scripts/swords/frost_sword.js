@@ -83,6 +83,7 @@ export const frostSword = {
                 shatterEffect: 'slowness',
                 shatterBonus: 5,
                 ringPoints: 20,
+                verb: 'frozen',
             },
         },
         {

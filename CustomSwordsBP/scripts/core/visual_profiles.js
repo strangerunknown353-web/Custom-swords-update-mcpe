@@ -311,6 +311,58 @@ export const VISUAL_PROFILES = Object.freeze({
         impactSound: 'dragon_impact',
     }),
 
+    // ---------------------------------------------------------------- v3.0.0
+
+    /** Hive: dripping honey at the hand, sting-sparks where it lands. Hive Sword. */
+    hive: Object.freeze({
+        caster: 'minecraft:honey_drip_particle',
+        target: 'minecraft:critical_hit_emitter',
+        trail: 'minecraft:honey_drip_particle',
+        accent: 'minecraft:villager_happy',
+        castSound: 'hive_cast',
+        impactSound: 'hive_impact',
+    }),
+
+    /** Sand: beige spit-smoke puffs and settling dust. Sandstorm Sword. */
+    sand: Object.freeze({
+        caster: 'minecraft:falling_border_dust_particle',
+        target: 'minecraft:llama_spit_smoke',
+        trail: 'minecraft:llama_spit_smoke',
+        accent: 'minecraft:falling_border_dust_particle',
+        castSound: 'sand_cast',
+        impactSound: 'sand_impact',
+    }),
+
+    /** Bone: pale fang-shards and grave dust. Bone Sword. */
+    bone: Object.freeze({
+        caster: 'minecraft:mycelium_dust_particle',
+        target: 'minecraft:critical_hit_emitter',
+        trail: 'minecraft:evocation_fang_particle',
+        accent: 'minecraft:basic_smoke_particle',
+        castSound: 'bone_cast',
+        impactSound: 'bone_impact',
+    }),
+
+    /** Lunar: cold white light and pale-blue flame. Lunar Sword. */
+    lunar: Object.freeze({
+        caster: 'minecraft:endrod',
+        target: 'minecraft:end_chest',
+        trail: 'minecraft:endrod',
+        accent: 'minecraft:blue_flame_particle',
+        castSound: 'lunar_cast',
+        impactSound: 'lunar_impact',
+    }),
+
+    /** Redstone: live wire dust, repeater flicker. Redstone Sword. */
+    redstone: Object.freeze({
+        caster: 'minecraft:redstone_wire_dust_particle',
+        target: 'minecraft:redstone_ore_dust_particle',
+        trail: 'minecraft:redstone_repeater_dust_particle',
+        accent: 'minecraft:redstone_torch_dust_particle',
+        castSound: 'redstone_cast',
+        impactSound: 'redstone_impact',
+    }),
+
     /** The framework's neutral default. */
     arcane: Object.freeze({
         caster: 'minecraft:critical_hit_emitter',

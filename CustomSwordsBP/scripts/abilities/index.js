@@ -43,6 +43,19 @@ import { momentum } from './builtin/momentum.js';
 import { beam } from './builtin/beam.js';
 import { leap } from './builtin/leap.js';
 
+// v3.0.0
+import { swarm } from './builtin/swarm.js';
+import { vortex } from './builtin/vortex.js';
+import { spikeLine } from './builtin/spike_line.js';
+import { crescent } from './builtin/crescent.js';
+import { capacitor } from './builtin/capacitor.js';
+import { trap } from './builtin/trap.js';
+import { pollinate } from './builtin/pollinate.js';
+import { abrasion } from './builtin/abrasion.js';
+import { bonebreaker } from './builtin/bonebreaker.js';
+import { moonPhase } from './builtin/moon_phase.js';
+import { conductor } from './builtin/conductor.js';
+
 /** @type {readonly import('../core/types.js').AbilityDefinition[]} */
 export const ABILITIES = Object.freeze([
     burst,
@@ -75,4 +88,16 @@ export const ABILITIES = Object.freeze([
     momentum,
     beam,
     leap,
+    // v3.0.0
+    swarm,
+    vortex,
+    spikeLine,
+    crescent,
+    capacitor,
+    trap,
+    pollinate,
+    abrasion,
+    bonebreaker,
+    moonPhase,
+    conductor,
 ]);

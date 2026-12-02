@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:redstone_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "RDR",
+      " P ",
+      " C "
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:redstone_block"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "P": {
+        "item": "minecraft:repeater"
+      },
+      "C": {
+        "item": "minecraft:comparator"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:comparator"
+      }
+    ],
+    "result": "custom_swords:redstone_sword"
+  }
+}

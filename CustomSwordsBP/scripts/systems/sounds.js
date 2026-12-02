@@ -149,6 +149,18 @@ export const SOUND_LIBRARY = Object.freeze({
 
     ember_cast: { id: 'random.fizz', volume: 0.8, pitch: 1.4 },
     ember_impact: { id: 'block.campfire.crackle', volume: 0.7, pitch: 1.5 },
+
+    // v3.0.0 swords
+    hive_cast: { id: 'mob.bee.aggressive', volume: 0.9, pitch: 1.1 },
+    hive_impact: { id: 'mob.bee.sting', volume: 0.6, pitch: 1.2 },
+    sand_cast: { id: 'dig.sand', volume: 1, pitch: 0.6 },
+    sand_impact: { id: 'mob.husk.hurt', volume: 0.5, pitch: 1.3 },
+    bone_cast: { id: 'mob.skeleton.hurt', volume: 0.9, pitch: 0.6 },
+    bone_impact: { id: 'hit.bone_block', volume: 0.8, pitch: 0.9 },
+    lunar_cast: { id: 'mob.phantom.swoop', volume: 0.8, pitch: 1.3 },
+    lunar_impact: { id: 'chime.amethyst_block', volume: 0.7, pitch: 0.6 },
+    redstone_cast: { id: 'tile.piston.out', volume: 0.9, pitch: 1.2 },
+    redstone_impact: { id: 'note.bit', volume: 0.7, pitch: 1.6 },
 });
 
 /** Preset names, for the validator and for diagnostics. */

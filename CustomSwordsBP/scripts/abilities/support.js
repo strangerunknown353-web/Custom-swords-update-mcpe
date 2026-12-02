@@ -157,3 +157,101 @@ export function scaleKnockback(spec, factor) {
         vertical: (spec.vertical ?? 0) * safe,
     };
 }
+
+// ----------------------------------------------------------------------
+// v3.0.0 helpers — time and chance, still engine-free.
+// ----------------------------------------------------------------------
+
+/**
+ * Runs `step(i)` `times` times, `interval` ticks apart, through the injected
+ * fx scheduler. Step 0 runs immediately, on the casting tick. Returning
+ * `false` from a step ends the sequence early.
+ *
+ * Multi-tick abilities (Sandstorm, Tripwire, rune circles) are built on this
+ * instead of on `fx.animate`, because `animate` is capped at
+ * `config.fx.maxFrames` — the right limit for a flourish, the wrong one for a
+ * three-second storm. Every step is guarded: a throw ends that sequence only.
+ *
+ * @param {{ later: (callback: () => void, ticks: number) => void }} fx
+ * @param {number} times
+ * @param {number} interval
+ * @param {(i: number) => boolean | void} step
+ */
+export function repeat(fx, times, interval, step) {
+    const total = Math.max(0, Math.floor(times));
+    const gap = Math.max(1, Math.floor(interval));
+    const run = (i) => {
+        if (i >= total) return;
+        let keepGoing;
+        try {
+            keepGoing = step(i);
+        } catch {
+            return;
+        }
+        if (keepGoing === false || i + 1 >= total) return;
+        fx.later(() => run(i + 1), gap);
+    };
+    run(0);
+}
+
+/**
+ * One uniformly chosen element, or `undefined` for an empty list.
+ *
+ * @template T
+ * @param {readonly T[]} list
+ * @param {() => number} [rng]
+ * @returns {T | undefined}
+ */
+export function pickRandom(list, rng = Math.random) {
+    if (!Array.isArray(list) || list.length === 0) return undefined;
+    return list[Math.min(list.length - 1, Math.floor(rng() * list.length))];
+}
+
+/**
+ * A uniform number in `[min, max]`.
+ *
+ * @param {number} min
+ * @param {number} max
+ * @param {() => number} [rng]
+ */
+export function randomBetween(min, max, rng = Math.random) {
+    return min + (max - min) * rng();
+}
+
+/**
+ * The flat (XZ) unit vector of a view direction. Falls back to +Z when the
+ * player is looking straight up or down, so a line-shaped ability always has
+ * somewhere to go.
+ *
+ * @param {Point} view
+ * @returns {Point}
+ */
+export function flatDirection(view) {
+    const length = Math.hypot(view.x, view.z);
+    if (!(length > 1e-4)) return { x: 0, y: 0, z: 1 };
+    return { x: view.x / length, y: 0, z: view.z / length };
+}
+
+/**
+ * Draws an arc of particles — `points` evenly spread across `angleDegrees`
+ * centred on `direction`, at `radius` from `center`. Used by the crescent
+ * wave and the rune circles' inner glyphs.
+ *
+ * @param {{ emit: Function }} particles
+ * @param {any} dimension
+ * @param {string} id
+ * @param {Point} center
+ * @param {Point} direction Flat unit vector.
+ * @param {number} radius
+ * @param {number} angleDegrees
+ * @param {number} points
+ */
+export function arc(particles, dimension, id, center, direction, radius, angleDegrees, points) {
+    const yaw = Math.atan2(direction.z, direction.x);
+    const span = (angleDegrees * Math.PI) / 180;
+    const n = Math.max(2, Math.floor(points));
+    for (let k = 0; k < n; k++) {
+        const a = yaw + (k / (n - 1) - 0.5) * span;
+        particles.emit(dimension, { id }, { x: center.x + Math.cos(a) * radius, y: center.y, z: center.z + Math.sin(a) * radius });
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "custom_swords:bone_sword_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " K ",
+      "BIB",
+      " N "
+    ],
+    "key": {
+      "K": {
+        "item": "minecraft:skeleton_skull"
+      },
+      "B": {
+        "item": "minecraft:bone_block"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "N": {
+        "item": "minecraft:bone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:skeleton_skull"
+      }
+    ],
+    "result": "custom_swords:bone_sword"
+  }
+}

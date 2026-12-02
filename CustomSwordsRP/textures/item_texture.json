@@ -62,6 +62,21 @@
     "dragon_sword": {
       "textures": "textures/items/custom_swords/swords/dragon_sword"
     },
+    "hive_sword": {
+      "textures": "textures/items/custom_swords/swords/hive_sword"
+    },
+    "sandstorm_sword": {
+      "textures": "textures/items/custom_swords/swords/sandstorm_sword"
+    },
+    "bone_sword": {
+      "textures": "textures/items/custom_swords/swords/bone_sword"
+    },
+    "lunar_sword": {
+      "textures": "textures/items/custom_swords/swords/lunar_sword"
+    },
+    "redstone_sword": {
+      "textures": "textures/items/custom_swords/swords/redstone_sword"
+    },
     "custom_swords_guide_book": {
       "textures": "textures/items/custom_swords/guide_book"
     }
