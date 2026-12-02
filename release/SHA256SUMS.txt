@@ -1,0 +1,3 @@
+0bd08bc998936d4cef18a8abdb93ab2745479325ebd74ae7ef901a409bed3cf7  CustomSwords-v3.0.0.mcaddon
+f95e49017b912c7eb3bb260888f6728ab3fc703e747a533d062280e56af1f4bd  CustomSwords-v3.0.0_BP.mcpack
+8251f5423e830ddf5ae8caacc511fa786926b9e2e78d56759360f912ffb09801  CustomSwords-v3.0.0_RP.mcpack

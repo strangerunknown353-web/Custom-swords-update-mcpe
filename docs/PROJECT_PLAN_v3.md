@@ -30,11 +30,11 @@ All 10 new swords use their full allowance. Abilities marked **NEW** are new abi
 
 | Step | Work | Output |
 |---|---|---|
-| **1. Audit & design** *(this step)* | Unpack v2, review the code and textures, design 10 swords and their full kits, and plan the new features | This document, v2 baseline committed |
-| **2. Ability engine + swords 1–5** | Write the NEW ability modules, register them, and build Hive, Sandstorm, Bone, Lunar and Redstone (scripts, item JSON, recipes, lang) | Working BP code for 25 swords |
-| **3. Swords 6–10 + new systems** | Build Mirror, Starfall, Rune, Phoenix and Chaos. Add Mastery, Awakening, the new materials, Guide Book v3, Settings, item lore and admin commands | Working BP code for 30 swords and all features |
-| **4. Texture remaster** | Redraw all 20 existing textures and draw the 10 new sword textures, the material textures and new pack icons | RP textures, before/after sheet |
-| **5. Release 3.0.0** | Bump versions, validate all JSON and scripts, package the files and make 2 images | `.mcaddon`, `_BP.mcpack`, `_RP.mcpack`, 2 PNGs |
+| **1. Audit & design** ✅ | Unpack v2, review the code and textures, design 10 swords and their full kits, and plan the new features | This document, v2 baseline committed |
+| **2. Ability engine + swords 1–5** ✅ | Write the NEW ability modules, register them, and build Hive, Sandstorm, Bone, Lunar and Redstone (scripts, item JSON, recipes, lang) | Working BP code for 25 swords |
+| **3. Swords 6–10 + new systems** ✅ | Build Mirror, Starfall, Rune, Phoenix and Chaos. Add Mastery, Awakening, the new materials, Guide Book v3, Settings, item lore and admin commands | Working BP code for 30 swords and all features |
+| **4. Texture remaster** ✅ | Redraw all 20 existing textures and draw the 10 new sword textures, the material textures and new pack icons | RP textures, before/after sheet |
+| **5. Release 3.0.0** ✅ | Bump versions, validate all JSON and scripts, package the files and make 2 images | `.mcaddon`, `_BP.mcpack`, `_RP.mcpack`, 2 PNGs |
 
 ---
 
@@ -256,3 +256,27 @@ The plan, keeping the 32×32 size and the 45° layout:
 - No custom audio files. Sounds use vanilla sound events, as in v2.
 - Item icons can't be animated in Bedrock without attachables, so glow is painted into the textures.
 - Abilities never break or place blocks (a v2 design rule). Traps and runes are script-tracked locations with particles.
+
+---
+
+## Status: released ✅
+
+All five steps are done.
+
+- **Release files:** `release/CustomSwords-v3.0.0.mcaddon`, `_BP.mcpack` and `_RP.mcpack`.
+- **Images:** `docs/promo_banner_v3.png` and `docs/promo_new_in_3.png`.
+- **Textures:** `docs/v3_textures_before_after.png` and `docs/v3_all_swords.png`.
+- **Notes:** `docs/RELEASE_NOTES_v3.0.0.md`.
+
+### Rebuilding
+
+```
+node --import ./tools/stub-loader.mjs tools/generate.mjs            # item/recipe/lang/texture-atlas JSON
+node --import ./tools/stub-loader.mjs tools/validate.mjs            # definition checks
+node --import ./tools/stub-loader.mjs tools/simulate.mjs            # every power vs a simulated world
+node --import ./tools/stub-loader.mjs tools/scenarios.mjs           # multi-step mechanics
+node --import ./tools/stub-loader.mjs tools/progression_test.mjs    # mastery, awakening, items, guide
+python3 tools/art/export.py <v2 sword texture dir>                  # textures + pack icons
+node --import ./tools/stub-loader.mjs tools/dump_swords.mjs s.json && python3 tools/art/promo.py s.json
+python3 tools/package.py 3.0.0                                      # .mcaddon + .mcpacks
+```
